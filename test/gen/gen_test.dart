@@ -86,121 +86,128 @@ final Map<String, Gen<Object?>> _generators = {
 
 void main() {
   group('every generator', () {
-    test('GEN-2: Each of `.integer`, `.boolean`, `.list`, `.element`, '
-        '`.string`, `.oneOf`, `.set` and `.float` draws its '
-        'documented simplest value from all-zero choices.', () {
-      final List<_Simplest> cases = [
-        for (int min = -4; min <= 4; min++)
-          for (int max = min; max <= 4; max++)
-            (
-              name: 'an integer from $min to $max',
-              gen: .integer(min: min, max: max),
-              // The value in range nearest 0.
-              simplest: min > 0 ? min : (max < 0 ? max : 0),
-            ),
-        (name: 'an integer of the default range', gen: .integer(), simplest: 0),
-        (
-          name: 'an integer of the widest range',
-          gen: .integer(min: 1 << 63, max: -1),
-          simplest: -1,
-        ),
-        (name: 'a boolean', gen: .boolean(), simplest: false),
-        (name: 'a list', gen: .list(.integer()), simplest: <int>[]),
-        (
-          name: 'a list with a minimum length',
-          gen: .list(.integer(min: 3, max: 5), minLength: 2),
-          simplest: [3, 3],
-        ),
-        (
-          name: 'a list of lists with a minimum length',
-          gen: .list(.list(.boolean(), minLength: 1), minLength: 2),
-          simplest: [
-            [false],
-            [false],
-          ],
-        ),
-        (
-          name: 'a list with a maximum length of 0',
-          gen: .list(.boolean(), maxLength: 0),
-          simplest: <bool>[],
-        ),
-        (name: 'an element', gen: .element(['a', 'b', 'c']), simplest: 'a'),
-        (name: 'an element of one value', gen: .element([7]), simplest: 7),
-        (name: 'a string', gen: .string(), simplest: ''),
-        (
-          name: 'a string with a minimum length',
-          gen: .string(minLength: 2),
-          simplest: '00',
-        ),
-        (
-          name: 'a string of letters with a minimum length',
-          gen: .string(alphabet: .letters, minLength: 3),
-          simplest: 'AAA',
-        ),
-        (
-          name: 'a string of a string\'s characters',
-          gen: .string(alphabet: .of('xyz'), minLength: 1),
-          simplest: 'x',
-        ),
-        (
-          name: 'one of a few generators',
-          gen: .oneOf([.integer(min: 3, max: 5), .boolean()]),
-          simplest: 3,
-        ),
-        (name: 'a set', gen: .set(.integer()), simplest: <int>{}),
-        (
-          name: 'a set with a minimum size of 1',
-          gen: .set(.integer(min: 3, max: 5), minSize: 1),
-          simplest: {3},
-        ),
-        (
-          name: 'a set with a maximum size of 0',
-          gen: .set(.boolean(), maxSize: 0),
-          simplest: <bool>{},
-        ),
-        (name: 'a float', gen: .float(), simplest: 0.0),
-        (
-          name: 'a float above 0',
-          gen: .float(min: 0.5, max: 3.25),
-          simplest: 1.0,
-        ),
-        (
-          name: 'a float of fractions alone',
-          gen: .float(min: 0.25, max: 0.75),
-          simplest: 0.25,
-        ),
-        (
-          name: 'a float below 0',
-          gen: .float(min: -3.25, max: -0.5),
-          simplest: -1.0,
-        ),
-        (
-          name: 'a float up to -0.0',
-          gen: .float(min: -1, max: -0.0),
-          simplest: -0.0,
-        ),
-        (
-          name: 'a list of floats up to -0.0',
-          gen: .list(.float(min: -0.0, max: -0.0), minLength: 1),
-          simplest: [-0.0],
-        ),
-        (
-          name: 'a float of infinities alone',
-          gen: .float(min: .infinity),
-          simplest: double.infinity,
-        ),
-      ];
-      for (final (:String name, :Gen<Object?> gen, :Object? simplest)
-          in cases) {
-        final Drawing<Object?> drawing = drawFrom(gen, sequenceOf(zeros));
-        expect(drawing, isA<Drew<Object?>>(), reason: name);
-        expect(
-          (drawing as Drew<Object?>).value,
-          exactly(simplest),
-          reason: name,
-        );
-      }
-    });
+    test(
+      'GEN-2: Each of these draws its documented simplest value from all-zero '
+      'choices: `.integer`, `.boolean`, `.list`, `.element`, `.string`, '
+      '`.oneOf`, `.set`, and `.float`.',
+      () {
+        final List<_Simplest> cases = [
+          for (int min = -4; min <= 4; min++)
+            for (int max = min; max <= 4; max++)
+              (
+                name: 'an integer from $min to $max',
+                gen: .integer(min: min, max: max),
+                // The value in range nearest 0.
+                simplest: min > 0 ? min : (max < 0 ? max : 0),
+              ),
+          (
+            name: 'an integer of the default range',
+            gen: .integer(),
+            simplest: 0,
+          ),
+          (
+            name: 'an integer of the widest range',
+            gen: .integer(min: 1 << 63, max: -1),
+            simplest: -1,
+          ),
+          (name: 'a boolean', gen: .boolean(), simplest: false),
+          (name: 'a list', gen: .list(.integer()), simplest: <int>[]),
+          (
+            name: 'a list with a minimum length',
+            gen: .list(.integer(min: 3, max: 5), minLength: 2),
+            simplest: [3, 3],
+          ),
+          (
+            name: 'a list of lists with a minimum length',
+            gen: .list(.list(.boolean(), minLength: 1), minLength: 2),
+            simplest: [
+              [false],
+              [false],
+            ],
+          ),
+          (
+            name: 'a list with a maximum length of 0',
+            gen: .list(.boolean(), maxLength: 0),
+            simplest: <bool>[],
+          ),
+          (name: 'an element', gen: .element(['a', 'b', 'c']), simplest: 'a'),
+          (name: 'an element of one value', gen: .element([7]), simplest: 7),
+          (name: 'a string', gen: .string(), simplest: ''),
+          (
+            name: 'a string with a minimum length',
+            gen: .string(minLength: 2),
+            simplest: '00',
+          ),
+          (
+            name: 'a string of letters with a minimum length',
+            gen: .string(alphabet: .letters, minLength: 3),
+            simplest: 'AAA',
+          ),
+          (
+            name: 'a string of a string\'s characters',
+            gen: .string(alphabet: .of('xyz'), minLength: 1),
+            simplest: 'x',
+          ),
+          (
+            name: 'one of a few generators',
+            gen: .oneOf([.integer(min: 3, max: 5), .boolean()]),
+            simplest: 3,
+          ),
+          (name: 'a set', gen: .set(.integer()), simplest: <int>{}),
+          (
+            name: 'a set with a minimum size of 1',
+            gen: .set(.integer(min: 3, max: 5), minSize: 1),
+            simplest: {3},
+          ),
+          (
+            name: 'a set with a maximum size of 0',
+            gen: .set(.boolean(), maxSize: 0),
+            simplest: <bool>{},
+          ),
+          (name: 'a float', gen: .float(), simplest: 0.0),
+          (
+            name: 'a float above 0',
+            gen: .float(min: 0.5, max: 3.25),
+            simplest: 1.0,
+          ),
+          (
+            name: 'a float of fractions alone',
+            gen: .float(min: 0.25, max: 0.75),
+            simplest: 0.25,
+          ),
+          (
+            name: 'a float below 0',
+            gen: .float(min: -3.25, max: -0.5),
+            simplest: -1.0,
+          ),
+          (
+            name: 'a float up to -0.0',
+            gen: .float(min: -1, max: -0.0),
+            simplest: -0.0,
+          ),
+          (
+            name: 'a list of floats up to -0.0',
+            gen: .list(.float(min: -0.0, max: -0.0), minLength: 1),
+            simplest: [-0.0],
+          ),
+          (
+            name: 'a float of infinities alone',
+            gen: .float(min: .infinity),
+            simplest: double.infinity,
+          ),
+        ];
+        for (final (:String name, :Gen<Object?> gen, :Object? simplest)
+            in cases) {
+          final Drawing<Object?> drawing = drawFrom(gen, sequenceOf(zeros));
+          expect(drawing, isA<Drew<Object?>>(), reason: name);
+          expect(
+            (drawing as Drew<Object?>).value,
+            exactly(simplest),
+            reason: name,
+          );
+        }
+      },
+    );
 
     test('GEN-1: The same sequence always draws the same value.', () {
       for (final MapEntry(key: String name, value: Gen<Object?> gen)
@@ -457,17 +464,20 @@ void main() {
   });
 
   group('on grit, over larger inputs', () {
-    property('GEN-2: Each of `.integer`, `.boolean`, `.list`, '
-        '`.element`, `.string`, `.oneOf`, `.set` and `.float` draws '
-        'its documented simplest value from all-zero choices.', (Draw draw) {
-      final Simple simple = draw(simpleGenerator, label: 'generator');
-      final Drawing<Object?> drawing = drawFrom(
-        simple.generator.gen,
-        sequenceOf(zeros),
-      );
-      expect(drawing, isA<Drew<Object?>>());
-      expect((drawing as Drew<Object?>).value, exactly(simple.simplest));
-    });
+    property(
+      'GEN-2: Each of these draws its documented simplest value from all-zero '
+      'choices: `.integer`, `.boolean`, `.list`, `.element`, `.string`, '
+      '`.oneOf`, `.set`, and `.float`.',
+      (Draw draw) {
+        final Simple simple = draw(simpleGenerator, label: 'generator');
+        final Drawing<Object?> drawing = drawFrom(
+          simple.generator.gen,
+          sequenceOf(zeros),
+        );
+        expect(drawing, isA<Drew<Object?>>());
+        expect((drawing as Drew<Object?>).value, exactly(simple.simplest));
+      },
+    );
 
     property('GEN-1: The same sequence always draws the same value.', (
       Draw draw,

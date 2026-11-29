@@ -143,7 +143,16 @@ Test: [test/gen/gen_test.dart](../test/gen/gen_test.dart)
 
 ### GEN-2: Simplest values from all-zero choices
 
-Each of `.integer`, `.boolean`, `.list`, `.element`, `.string`, `.oneOf`, `.set` and `.float` draws its documented simplest value from all-zero choices.
+Each of these draws its documented simplest value from all-zero choices:
+
+- `.integer`.
+- `.boolean`.
+- `.list`.
+- `.element`.
+- `.string`.
+- `.oneOf`.
+- `.set`.
+- And `.float`.
 
 Test: [test/gen/gen_test.dart](../test/gen/gen_test.dart)
 
