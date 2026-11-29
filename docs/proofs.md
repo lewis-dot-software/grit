@@ -5,7 +5,7 @@ aliases: shrinker proofs, Lean model, step function proofs, shrink-model, the sh
 
 # Shrinker proofs
 
-The shrinker's step function is tested against a model of it written in Lean, and the properties Dan ruled on are proved of that model, by the office's proofs method (`standard/proofs.md` in the office).
+The shrinker's step function is tested against a model of it written in Lean, and its properties in the [property index](property-index.md) are proved of that model.
 
 | Part | Where |
 |---|---|

@@ -50,7 +50,7 @@ The [quickstart](docs/quickstart.md) writes, runs and replays a failing property
 - [Quickstart](docs/quickstart.md) - This page installs grit, writes a property that fails, reads its report and replays the failure, then links a doc for each topic it touches.
 - [Replay](docs/replay.md) - grit runs a failure again three ways: the store's replay, a token and a seed.
 - [Settings](docs/settings.md) - A property's `Settings` say how it is searched, each with a default no property has to change.
-- [Shrinker proofs](docs/proofs.md) - The shrinker's step function is tested against a model of it written in Lean, and the properties Dan ruled on are proved of that model, by the office's proofs method (`standard/proofs.md` in the office).
+- [Shrinker proofs](docs/proofs.md) - The shrinker's step function is tested against a model of it written in Lean, and its properties in the property index are proved of that model.
 
 <!-- /office doc index -->
 
