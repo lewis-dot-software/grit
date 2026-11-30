@@ -66,7 +66,7 @@ void main() {
   property(
     'is skipped on the VM',
     (Draw draw) => throw StateError('A property skipped on the VM ran'),
-    onPlatform: {'vm': Skip('skipped on the VM as the suite asks')},
+    onPlatform: {'vm': const Skip('skipped on the VM as the suite asks')},
   );
 
   group('retried', () {

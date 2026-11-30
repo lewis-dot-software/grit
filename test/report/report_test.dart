@@ -406,7 +406,7 @@ void main() {
     test('whose time budget ran out says its case is the smallest found', () {
       expect(
         report(
-          _failed(threw(), end: .time, steps: 1, time: .new(seconds: 10)),
+          _failed(threw(), end: .time, steps: 1, time: const .new(seconds: 10)),
           seed: 7,
           settings: _settings,
         ),

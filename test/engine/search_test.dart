@@ -35,7 +35,7 @@ int _snap(double y, double g) => (y / g).round();
 int _snapped(int i) => _snap(i.toDouble(), 0);
 
 /// A budget no search here spends.
-final Budget _unbounded = .new(steps: 1 << 30, time: .new(days: 1));
+final Budget _unbounded = .new(steps: 1 << 30, time: const .new(days: 1));
 
 /// The seeds the property checks search from.
 const int _seeds = 3;
@@ -1841,9 +1841,9 @@ void main() {
         'each overflowed in', () {
       expect(
         threw(
-          StackOverflowError(),
+          const StackOverflowError(),
           15,
-        ).failedAlike(threw(StackOverflowError(), 16)),
+        ).failedAlike(threw(const StackOverflowError(), 16)),
         isTrue,
       );
     });
@@ -1871,11 +1871,17 @@ void main() {
         isFalse,
       );
       expect(
-        threw(StackOverflowError(), 15).failedAlike(threw(StateError('x'), 15)),
+        threw(
+          const StackOverflowError(),
+          15,
+        ).failedAlike(threw(StateError('x'), 15)),
         isFalse,
       );
       expect(
-        threw(StateError('x'), 15).failedAlike(threw(StackOverflowError(), 15)),
+        threw(
+          StateError('x'),
+          15,
+        ).failedAlike(threw(const StackOverflowError(), 15)),
         isFalse,
       );
     });
@@ -2343,7 +2349,10 @@ void main() {
           [for (final c in ticks.choices) .new(milliseconds: c.value)],
       ];
       final Map<_Searched, Outcome> frozen = {};
-      final Budget budget = .new(steps: 1 << 30, time: .new(milliseconds: 2));
+      final Budget budget = .new(
+        steps: 1 << 30,
+        time: const .new(milliseconds: 2),
+      );
       await _eachSearch(budget: budget, (_Body body, int seed, outcome) async {
         frozen[(body: '$body', seed: seed)] = outcome;
       });
