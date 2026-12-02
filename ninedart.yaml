@@ -1,3 +1,26 @@
+files:
+  test/api/surface_test.dart:
+    escapes: [mirrors]
+  test/docs/quickstart_test.dart:
+    reads:
+      - docs/quickstart.md
+      - lib/grit.dart
+    escapes: [process]
+  test/shrink/shrink_model_test.dart:
+    reads:
+      - lean/Audit.lean
+      - lean/Audit/
+      - lean/Main.lean
+      - lean/Shrink.lean
+      - lean/Shrink/
+      - lean/lake-manifest.json
+      - lean/lakefile.toml
+      - lean/lean-toolchain
+    escapes: [process]
+  test/store/file_store_test.dart:
+    escapes: [isolate]
+  test/support/lake.dart:
+    variables: [ELAN_HOME, HOME]
 packages:
   analyzer:
     escapes: [isolate]
