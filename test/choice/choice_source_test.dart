@@ -390,7 +390,7 @@ void main() {
         'zigzag', () {
       // Each first choice is filled at an edge, the centre or either end, so
       // the second is filled beside one, where a step past an end stays put.
-      final int half = 1 << 62;
+      const int half = 1 << 62;
       for (final Zigzag zigzag in [
         .new(below: 1000, above: 1000),
         .new(below: half, above: Choice.largest.value - half),

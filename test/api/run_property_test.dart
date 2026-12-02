@@ -39,7 +39,7 @@ void main() {
 
     test('a failed outcome whose parts are each named by the surface, its '
         'shrinking ended by its step bound', () async {
-      final Body body = failsOnTrue;
+      const Body body = failsOnTrue;
       // A step bound of 0 ends shrinking before its time bound is weighed,
       // so the end is the same on any machine.
       final Failed failed =
