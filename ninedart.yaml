@@ -1,0 +1,5 @@
+packages:
+  analyzer:
+    escapes: [isolate]
+  watcher:
+    escapes: [isolate]
