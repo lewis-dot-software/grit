@@ -11,7 +11,7 @@ The shrinker's step function is tested against a model of it written in Lean, an
 |---|---|
 | Lean model | `lean/Shrink/Sequence.lean`, `Pass.lean` and `Step.lean` |
 | Statements and their proofs | `Answers.lean`, `Shortlex.lean`, `Seeking.lean`, `Ending.lean` and `Failing.lean` beside them |
-| Axiom audit | `lean/Audit.lean` |
+| Axiom audit | `lean/Audit.lean`, its command in `lean/Audit/Command.lean` |
 | Model's executable | `lean/Main.lean`, built as `shrink-model` |
 | Model test | `test/shrink/shrink_model_test.dart`, thousands of generated first failures and oracles, each path compared candidate by candidate, tagged `lean` |
 

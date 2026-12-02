@@ -127,4 +127,25 @@ void main() {
       expect(await ask(request), 'refused $request', reason: request);
     }
   });
+
+  test(
+    'the axiom audit fails on a constant no module holds, naming it',
+    () async {
+      final Process lean = await .start(lake().path, [
+        'env',
+        'lean',
+        '--stdin',
+      ], workingDirectory: 'lean');
+      lean.stdin.write(
+        'import Audit\n\ndef unplaced : Nat := 0\n\n#audit_shrink_axioms\n',
+      );
+      await lean.stdin.close();
+      final [String output, String errors] = await Future.wait([
+        lean.stdout.transform(utf8.decoder).join(),
+        lean.stderr.transform(utf8.decoder).join(),
+      ]);
+      expect(await lean.exitCode, isNot(0), reason: '$output$errors');
+      expect(output, contains('unplaced is held by no module'), reason: errors);
+    },
+  );
 }
