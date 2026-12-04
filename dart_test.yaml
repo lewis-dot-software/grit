@@ -1,4 +1,4 @@
-timeout: none
+timeout: 2m
 
 tags:
   # The model test, which builds lean/ and needs elan. `dart test -x lean`
