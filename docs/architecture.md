@@ -141,7 +141,7 @@ property('sorting twice is sorting once', (draw) {
 
 | Entry | Is |
 |---|---|
-| `property` | A test declared with no timeout, taking `test`'s `testOn`, `skip`, `tags`, `onPlatform` and `retry` |
+| `property` | A test taking `test`'s `testOn`, `timeout`, `skip`, `tags`, `onPlatform` and `retry`, bounded by the bound around it where given no `timeout` |
 | `forAll` | A search inside a test that stands, such as a `testWidgets`, bounded by that test's own timeout |
 | `runProperty` | A search returning its outcome, with no test failed |
 | `Draw.call` | A value drawn from a generator, with an optional label the report prints |

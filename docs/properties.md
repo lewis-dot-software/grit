@@ -20,7 +20,7 @@ property('reversing twice gives the list back', (draw) {
 });
 ```
 
-It takes the `settings` of its search, and `test`'s own `testOn`, `skip`, `tags`, `onPlatform` and `retry`. It takes no `timeout`, since the test is declared with none: no deadline of grit's fails a property, so it passes or fails alike on a loaded machine and an idle one.
+It takes the `settings` of its search, and `test`'s own `testOn`, `timeout`, `skip`, `tags`, `onPlatform` and `retry`. grit sets no deadline of its own, so a property with no `timeout` takes the bound around it, its group's, its file's `@Timeout` or its package's `dart_test.yaml`, else `package:test`'s 30 seconds. A property whose search may run long is given a longer `timeout` of its own.
 
 Each attempt of a `retry` is a search of its own, with a seed of its own where the settings name none. A failed attempt stores its failure, so the next attempt replays it first ([replay.md](replay.md)), and a property that fails fails its retries too.
 
@@ -41,7 +41,7 @@ test('a file reads back every string written to it', () async {
 });
 ```
 
-It fails the test it stands in on every outcome but a pass. That test's own timeout still bounds the search, `package:test`'s 30 seconds by default, so a test whose search may run long is declared with `timeout: Timeout.none`.
+It fails the test it stands in on every outcome but a pass. That test's own timeout still bounds the search, `package:test`'s 30 seconds by default, so a test whose search may run long is declared with a longer `timeout` of its own.
 
 ### Inside `testWidgets`
 

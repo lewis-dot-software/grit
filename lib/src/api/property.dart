@@ -10,8 +10,9 @@ import 'settings.dart';
 /// the defaults where null, and fails with the outcome's report on every
 /// outcome but a pass.
 ///
-/// [testOn], [skip], [tags], [onPlatform] and [retry] are `test`'s own. The
-/// test is declared with no timeout, since no deadline fails a property.
+/// [testOn], [timeout], [skip], [tags], [onPlatform] and [retry] are
+/// `test`'s own. Where [timeout] is null the test takes the bound around it,
+/// its group's, its file's or its package's, since grit sets no deadline of its own.
 /// Each search of a retry draws a seed of its own where [settings] names
 /// none.
 @isTest
@@ -20,6 +21,7 @@ void property(
   Body body, {
   Settings? settings,
   String? testOn,
+  Timeout? timeout,
   Object? skip,
   Object? tags,
   Map<String, dynamic>? onPlatform,
@@ -32,7 +34,7 @@ void property(
     description,
     () => PropertyRun.of(settings ?? .new(), callSite: callSite).check(body),
     testOn: testOn,
-    timeout: .none,
+    timeout: timeout,
     skip: skip,
     tags: tags,
     onPlatform: onPlatform,

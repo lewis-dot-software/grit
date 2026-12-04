@@ -31,7 +31,7 @@ No `Glados2` or `Glados3` is needed for two or three inputs, and an input can de
 | `Glados2` and `Glados3` | One draw per input |
 | `Glados<T>()`, a type's default generator | The generator named in the draw |
 | `testWithRandom`, handed a `Random` | A draw for each random value |
-| `test`'s `timeout` | None: a property has no timeout |
+| `test`'s `timeout` | `property`'s `timeout`, the bound around it where none is given |
 | A search inside a `testWidgets` | `forAll` ([properties.md](properties.md)) |
 
 ## Generators

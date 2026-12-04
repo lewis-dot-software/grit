@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:grit/grit.dart';
 import 'package:test/test.dart';
-import 'package:test_api/backend.dart' show Declarer, GroupEntry;
+import 'package:test_api/backend.dart' show Declarer, Group, GroupEntry;
 
 /// The JSON reporter's result of one test.
 enum _Verdict {
@@ -93,11 +93,27 @@ void main() {
   setUpAll(() async => results = await _results(_fixture));
 
   group('property', () {
-    test('declares a test with no timeout', () {
-      final Declarer declarer = .new();
+    test('takes its file\'s bound where given no timeout', () {
+      final Declarer declarer = .new(
+        metadata: .new(timeout: const .new(.new(minutes: 2))),
+      );
       declarer.declare(() => property('declared', (Draw draw) {}));
       final GroupEntry declared = declarer.build().entries.single;
-      expect(declared.metadata.timeout, Timeout.none);
+      expect(declared.metadata.timeout, const Timeout(.new(minutes: 2)));
+    });
+
+    test('takes its group\'s bound where given no timeout', () {
+      final Declarer declarer = .new();
+      declarer.declare(
+        () => group(
+          'bounded',
+          () => property('declared', (Draw draw) {}),
+          timeout: const .new(.new(minutes: 2)),
+        ),
+      );
+      final GroupEntry declared =
+          (declarer.build().entries.single as Group).entries.single;
+      expect(declared.metadata.timeout, const Timeout(.new(minutes: 2)));
     });
 
     test('fails a dart test run with its shrunk case in the message', () {
