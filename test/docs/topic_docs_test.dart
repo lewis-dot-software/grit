@@ -1,13 +1,12 @@
 import 'dart:io';
 
-import 'package:analyzer/dart/analysis/analysis_context_collection.dart';
-import 'package:analyzer/dart/analysis/results.dart';
 import 'package:analyzer/dart/element/element.dart';
 import 'package:analyzer/dart/element/type.dart';
 import 'package:path/path.dart' as path;
 import 'package:test/test.dart';
 
 import '../support/code_span.dart';
+import '../support/grit_library.dart';
 
 /// The doc that links every topic doc.
 const String _quickstart = 'docs/quickstart.md';
@@ -25,22 +24,11 @@ const Set<String> _unnamed = {'==', 'hashCode', 'toString', 'values'};
 
 /// Every public entry `package:grit/grit.dart` exports, read by the analyzer
 /// from the library's export namespace, its `show` combinators applied.
-Future<List<_Entry>> _exported() async {
-  final String library = path.normalize(path.absolute('lib/grit.dart'));
-  final AnalysisContextCollection collection = .new(includedPaths: [library]);
-  final SomeLibraryElementResult result = await collection
-      .contextFor(library)
-      .currentSession
-      .getLibraryByUri('package:grit/grit.dart');
-  if (result is! LibraryElementResult) {
-    throw StateError('The analyzer read no library: $result');
-  }
-  return [
-    for (final MapEntry(key: String name, value: Element element)
-        in result.element.exportNamespace.definedNames2.entries)
-      (name: name, members: _members(element)),
-  ];
-}
+Future<List<_Entry>> _exported() async => [
+  for (final MapEntry(key: String name, value: Element element)
+      in (await gritLibrary()).exportNamespace.definedNames2.entries)
+    (name: name, members: _members(element)),
+];
 
 /// The names of [element]'s own public members a consumer reaches, less
 /// those [_unnamed] holds and those marked `@internal`, whose field or

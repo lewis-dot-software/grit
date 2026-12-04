@@ -1,6 +1,4 @@
 files:
-  test/api/surface_test.dart:
-    escapes: [mirrors]
   test/docs/quickstart_test.dart:
     reads:
       - docs/quickstart.md
