@@ -1,0 +1,50 @@
+name: check
+
+on:
+  push:
+    branches: [main, 'batch/**']
+
+# One run per commit on `main`, which the tag a land pushes beside it needs no second of, and the newest push alone on any other branch.
+concurrency:
+  group: check-${{ github.ref == 'refs/heads/main' && github.sha || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    # Dart's own image, at the standalone Dart the Mac's checks run, since no test starts `flutter`.
+    container: dart:3.14.2
+    strategy:
+      fail-fast: false
+      matrix:
+        # Root, as a job runs, and a user that is not root, so a test whose case holds only where permissions bind runs too.
+        user: [root, tester]
+    steps:
+      - uses: actions/ci/checkout@v0.1.1
+        with:
+          history: full
+
+      # The Lean model's test builds lean/ by elan's lake, which the SDK does not bring, installed into the home of the user the tests run as.
+      - name: elan
+        shell: bash
+        env:
+          AS: ${{ matrix.user }}
+        run: |
+          if [ "$AS" != root ]; then
+            useradd --create-home "$AS"
+            chown -R "$AS" "$GITHUB_WORKSPACE"
+          fi
+          runuser -u "$AS" -- bash -c 'curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --no-modify-path --default-toolchain none'
+
+      - if: matrix.user == 'root'
+        uses: actions/ci/check@v0.1.1
+
+      - name: Test as ${{ matrix.user }}
+        if: matrix.user != 'root'
+        shell: bash
+        env:
+          AS: ${{ matrix.user }}
+        run: |
+          dart=$(command -v dart)
+          runuser -u "$AS" -- "$dart" pub get
+          runuser -u "$AS" -- "$dart" test
