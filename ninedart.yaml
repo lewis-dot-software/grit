@@ -1,9 +1,16 @@
 files:
+  test/docs/from_glados_test.dart:
+    reads:
+      - docs/from-glados.md
+      - lib/grit.dart
   test/docs/quickstart_test.dart:
     reads:
       - docs/quickstart.md
       - lib/grit.dart
     escapes: [process]
+  test/docs/topic_docs_test.dart:
+    reads:
+      - docs/
   test/shrink/shrink_model_test.dart:
     reads:
       - lean/Audit.lean
@@ -17,6 +24,9 @@ files:
     escapes: [process]
   test/store/file_store_test.dart:
     escapes: [isolate]
+  test/support/grit_library.dart:
+    reads:
+      - lib/grit.dart
   test/support/lake.dart:
     variables: [ELAN_HOME, HOME]
 packages:
